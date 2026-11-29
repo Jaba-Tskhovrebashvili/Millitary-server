@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MillitaryService.Tests/MillitaryService.Tests.csproj" Id="6df133a0-0e83-4891-b354-3522a9e62053" />
+  <Project Path="MillitaryService/MillitaryService.csproj" />
+</Solution>
