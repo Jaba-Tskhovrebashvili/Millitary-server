@@ -106,15 +106,34 @@ namespace MillitaryService.Migrations
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("longtext");
+                    b.Property<long>("StatusId")
+                        .HasColumnType("bigint");
 
                     b.HasKey("Id");
 
                     b.HasIndex("PersonnelId");
 
+                    b.HasIndex("StatusId");
+
                     b.ToTable("LeaveRequests");
+                });
+
+            modelBuilder.Entity("MillitaryService.Models.LeaveStatus", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LeaveStatus");
                 });
 
             modelBuilder.Entity("MillitaryService.Models.MilitaryUnits", b =>
@@ -347,7 +366,15 @@ namespace MillitaryService.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("MillitaryService.Models.LeaveStatus", "Status")
+                        .WithMany()
+                        .HasForeignKey("StatusId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("Personnel");
+
+                    b.Navigation("Status");
                 });
 
             modelBuilder.Entity("MillitaryService.Models.MilitaryUnits", b =>

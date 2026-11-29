@@ -14,6 +14,7 @@ namespace MillitaryService.Data
         public DbSet<Positions> Positions { get; set; }
         public DbSet<PersonnelAssignments> PersonnelAssignments { get; set; }
         public DbSet<LeaveRequests> LeaveRequests { get; set; }
+        public DbSet<LeaveStatus> LeaveStatus { get; set; }
         public DbSet<Courses> Courses { get; set; }
         public DbSet<PersonnelCourses> PersonnelCourses { get; set; }
 
@@ -67,6 +68,12 @@ namespace MillitaryService.Data
             .WithMany()
             .HasForeignKey(p => p.PersonnelId)
             .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<LeaveRequests>()
+           .HasOne(p => p.Status)
+           .WithMany()
+           .HasForeignKey(p => p.StatusId)
+           .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<PersonnelCourses>()
             .HasOne(p => p.Personnel)

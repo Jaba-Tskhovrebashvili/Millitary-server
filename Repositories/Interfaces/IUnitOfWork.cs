@@ -10,6 +10,8 @@
         IPersonnelAssignmentsRepository personnelAssignmentsRepository { get; }
         IPositionsRepository positionsRepository { get; }
         IPersonnelCoursesRepository personnelCoursesRepository { get; }
+        ILeaveRequestsRepository leaveRequestsRepository { get; }
+        ILeaveStatusRepository leaveStatusRepository { get; }
 
         Task<int> SaveChangesAsync();
     }

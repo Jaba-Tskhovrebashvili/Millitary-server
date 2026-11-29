@@ -14,6 +14,8 @@ namespace MillitaryService.Repositories.Implementations
         public IPersonnelAssignmentsRepository personnelAssignmentsRepository { get; }
         public IPositionsRepository positionsRepository { get; }
         public IPersonnelCoursesRepository personnelCoursesRepository { get; }
+        public ILeaveRequestsRepository leaveRequestsRepository { get; }
+        public ILeaveStatusRepository leaveStatusRepository { get; }
         public UnitOfWork(
             LibraryDbContext context,
             IAdminRepository adminRepository,
@@ -23,7 +25,9 @@ namespace MillitaryService.Repositories.Implementations
             IMilitaryUnitsRepository militaryUnitsRepository,
             IPersonnelAssignmentsRepository personnelAssignmentsRepository,
             IPositionsRepository positionsRepository,
-            IPersonnelCoursesRepository personnelCoursesRepository)
+            IPersonnelCoursesRepository personnelCoursesRepository,
+            ILeaveRequestsRepository leaveRequestsRepository,
+            ILeaveStatusRepository leaveStatusRepository)
         {
             this._context = context;
             this.AdminRepository = adminRepository;
@@ -34,6 +38,8 @@ namespace MillitaryService.Repositories.Implementations
             this.personnelAssignmentsRepository = personnelAssignmentsRepository;
             this.positionsRepository = positionsRepository;
             this.personnelCoursesRepository = personnelCoursesRepository;
+            this.leaveRequestsRepository = leaveRequestsRepository;
+            this.leaveStatusRepository = leaveStatusRepository;
         }
 
         public async Task<int> SaveChangesAsync()
