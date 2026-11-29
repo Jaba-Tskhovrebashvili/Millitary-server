@@ -100,7 +100,7 @@ app.UseHttpsRedirection();
 app.UseRouting();
 
 app.UseCors(policy =>
-    policy.AllowAnyOrigin()
+    policy.WithOrigins(builder.Configuration["Client:Address"])
           .AllowAnyHeader()
           .AllowAnyMethod()
 );

@@ -22,6 +22,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IPersonnelAssignmentsRepository, PersonnelAssignmentsRepository>();
         services.AddScoped<IPositionsRepository, PositionsRepository>();
         services.AddScoped<IPersonnelCoursesRepository, PersonnelCoursesRepository>();
+        services.AddScoped<ILeaveRequestsRepository, LeaveRequestsRepository>();
+        services.AddScoped<ILeaveStatusRepository, LeaveStatusRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<IEmailService, EmailService>();
 
@@ -38,6 +40,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IPersonnelAssignmentsService, PersonnelAssignmentsService>();
         services.AddScoped<IPositionsService, PositionsService>();
         services.AddScoped<IPersonnelCoursesService, PersonnelCoursesService>();
+        services.AddScoped<ILeaveRequestsService, LeaveRequestsService>();
+        services.AddScoped<ILeaveStatusService, LeaveStatusService>();
         services.AddScoped<IAuthHelper, AuthHelper>();
         services.AddScoped<IPersonnelHelper, PersonnelHelper>();
 

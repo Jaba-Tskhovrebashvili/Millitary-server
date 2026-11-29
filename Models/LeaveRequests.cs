@@ -15,7 +15,8 @@ namespace MillitaryService.Models
 
         public string Reason { get; set; } = string.Empty;
 
-        public string Status { get; set; } = string.Empty;
+        public Int64 StatusId { get; set; }
+        public LeaveStatus Status { get; set; }
 
         public DateTime RequestDate { get; set; }
 

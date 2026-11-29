@@ -4,7 +4,7 @@ using MillitaryService.Repositories.Interfaces;
 using MillitaryService.Services.Interfaces;
 
 namespace MillitaryService.Services.Implementations
-{//PersonnelCoursesDto
+{
     public class PersonnelCoursesService: IPersonnelCoursesService
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -52,7 +52,6 @@ namespace MillitaryService.Services.Implementations
             };
 
                 _unitOfWork.personnelCoursesRepository.UpdateAsync(persCourses);
-
                 await _unitOfWork.SaveChangesAsync();
         }
     }
