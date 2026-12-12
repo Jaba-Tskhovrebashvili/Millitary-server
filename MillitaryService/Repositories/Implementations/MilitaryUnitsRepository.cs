@@ -20,7 +20,10 @@ namespace MillitaryService.Repositories.Implementations
             var query = _context.MilitaryUnits.AsNoTracking();
 
             if (!string.IsNullOrWhiteSpace(search))
-                query = query.Where(x => EF.Functions.Like(x.Description, $"%{search.Trim()}%"));
+            {
+                var pattern = $"%{search.Trim()}%";
+                query = query.Where(x => EF.Functions.Like(x.Name, pattern) || EF.Functions.Like(x.Description, pattern));
+            }
 
             var count = await query.CountAsync();
 
@@ -33,5 +36,12 @@ namespace MillitaryService.Repositories.Implementations
 
             return (items, count);
         }
+
+
+        public async Task<MilitaryUnits> GetByIdAsync(int id)
+        {
+            return await this._context.MilitaryUnits.FirstOrDefaultAsync(x => x.Id == id);
+        }
+
     }
 }

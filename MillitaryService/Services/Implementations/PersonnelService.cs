@@ -22,7 +22,10 @@ namespace MillitaryService.Services.Implementations
         {
                 int pageSize = 15;
 
-                var (Items, Count) = await _unitOfWork.PersonnelRepository
+            if (page < 1)
+                page = 1;
+
+            var (Items, Count) = await _unitOfWork.PersonnelRepository
                     .GetPersonnels(search, page, pageSize);
                 return new GetPersonelsDto
                 {
@@ -79,12 +82,23 @@ namespace MillitaryService.Services.Implementations
 
         public async Task<bool> PersonnelUpdate(PersonnelDto personnelDto, int personnelId)
         {
-                var personelHelper = await this._personnelHelper.PersonnelValidate(personnelDto);
-                var findPersonById = await this._unitOfWork.PersonnelRepository.GetByIdAsync(personnelId);
-                if (findPersonById==null)
-                {
-                    throw new NotFoundException("დაფიქსირდა შეცდომა");
-                }
+            var findPersonById = await this._unitOfWork.PersonnelRepository.GetByIdAsync(personnelId);
+            if (findPersonById == null)
+            {
+                throw new NotFoundException("პირი ვერ მოიძებნა");
+            }
+
+            var personelHelper = await this._personnelHelper.PersonnelValidate(personnelDto);
+
+            if (await this._unitOfWork.PersonnelRepository.ExistsByEmailExceptAsync(personelHelper.Email, personnelId))
+            {
+                throw new ConflictException("ამ ელ-ფოსტით პირი უკვე არსებობს");
+            }
+
+            if (await this._unitOfWork.PersonnelRepository.ExistsByPersNumberExceptAsync(personelHelper.PersonalNumber, personnelId))
+            {
+                throw new ConflictException("ამ პირადი ნომრით პირი უკვე არსებობს");
+            }
 
             findPersonById.Name = personelHelper.Name;
             findPersonById.Surname = personelHelper.Surname;
@@ -107,10 +121,10 @@ namespace MillitaryService.Services.Implementations
                 var personnel = await this._unitOfWork.PersonnelRepository.GetByIdAsync(personnelId)
                    ?? throw new NotFoundException("პერსონალი ვერ მოიძებნა");
 
+            personnel.IsActive = false;
 
-                await this._unitOfWork.PersonnelRepository.DeleteAsync(personnelId);
-                await this._unitOfWork.SaveChangesAsync();
-                return true;
+            await this._unitOfWork.SaveChangesAsync();
+            return true;
         }
     }
 }

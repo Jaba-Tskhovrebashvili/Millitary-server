@@ -21,8 +21,8 @@ namespace MillitaryService.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetCourses([FromQuery] string? search)
         {
-                var ranks = await this._courseService.GetCourses(search);
-                return StatusCode(200, new { success = true, ranks });
+                var courses = await this._courseService.GetCourses(search);
+                return StatusCode(200, new { success = true, courses });
         }
 
 

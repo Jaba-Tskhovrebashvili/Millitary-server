@@ -21,6 +21,11 @@ namespace MillitaryService.Repositories.Implementations
 
             return positions;
         }
+
+        public async Task<Positions> GetByIdAsync(int id)
+        {
+            return await this._context.Positions.FirstOrDefaultAsync(x=>x.Id==id);
+        }
     }
 
 }

@@ -43,6 +43,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ILeaveRequestsService, LeaveRequestsService>();
         services.AddScoped<ILeaveStatusService, LeaveStatusService>();
         services.AddScoped<IAuthHelper, AuthHelper>();
+        services.AddScoped<ICourseValidator, CourseValidator>();
         services.AddScoped<IPersonnelHelper, PersonnelHelper>();
 
         return services;
