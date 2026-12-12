@@ -18,8 +18,27 @@ namespace MillitaryService.Services.Implementations
 
         public async Task AddAssignmentAsync(PersonnelAssignmentsDto newAssignment)
         {
+
+            var person = await _unitOfWork.PersonnelRepository.GetByIdAsync((int)newAssignment.PersonnelId);
+            if (person is null)
+                throw new NotFoundException("პირადი შემადგენლობის წევრი ვერ მოიძებნა");
+
+            if (!person.IsActive)
+                throw new BadRequestException("დეაქტივირებულ პირს დანიშვნა ვერ მიეცემა");
+            
+            if(person.EnlistmentDate>newAssignment.StartDate)
+                throw new BadRequestException("დაფიქსირდა შეცდომა");
+
+
+            if (await _unitOfWork.MilitaryUnitsRepository.GetByIdAsync((int)newAssignment.MilitaryUnitId) is null)
+                throw new NotFoundException("სამხედრო ნაწილი ვერ მოიძებნა");
+
+            if (await _unitOfWork.positionsRepository.GetByIdAsync((int)newAssignment.PositionId) is null)
+                throw new NotFoundException("თანამდებობა ვერ მოიძებნა");
+
             var currentAssignment =
-           await _unitOfWork.personnelAssignmentsRepository.GetCurrentAssignmentAsync(newAssignment.PersonnelId);
+                await _unitOfWork.personnelAssignmentsRepository.GetCurrentAssignmentAsync(newAssignment.PersonnelId);
+
             if (currentAssignment != null && newAssignment.StartDate < currentAssignment.StartDate)
                 throw new BadRequestException("ახალი დანიშვნა მიმდინარეზე ადრე ვერ დაიწყება");
 
@@ -64,7 +83,14 @@ namespace MillitaryService.Services.Implementations
 
             if (personnelAssaign.EndDate is not null && personnelAssaign.EndDate < personnelAssaign.StartDate)
                 throw new BadRequestException("დასრულების თარიღი დაწყებამდე ვერ იქნება");
+            if (assignment.IsCurrent && personnelAssaign.EndDate is not null)
+                throw new BadRequestException("მიმდინარე დანიშვნას დასრულების თარიღი ვერ ექნება");
 
+            if (await _unitOfWork.MilitaryUnitsRepository.GetByIdAsync((int)personnelAssaign.MilitaryUnitId) is null)
+                throw new NotFoundException("სამხედრო ნაწილი ვერ მოიძებნა");
+
+            if (await _unitOfWork.positionsRepository.GetByIdAsync((int)personnelAssaign.PositionId) is null)
+                throw new NotFoundException("თანამდებობა ვერ მოიძებნა");
 
             assignment.PersonnelId = personnelAssaign.PersonnelId;
             assignment.MilitaryUnitId = personnelAssaign.MilitaryUnitId;

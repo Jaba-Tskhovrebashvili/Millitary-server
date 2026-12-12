@@ -22,6 +22,23 @@ namespace MillitaryService.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Admin>()
+                        .Property(a => a.Email)
+                        .HasMaxLength(254);
+            
+            modelBuilder.Entity<Admin>()
+                        .HasIndex(a => a.Email)
+                        .IsUnique(true);
+            
+            modelBuilder.Entity<Personnel>()
+                        .Property(p => p.Email)
+                       .HasMaxLength(254);
+            
+            modelBuilder.Entity<Personnel>()
+                       .HasIndex(p => p.Email)
+                       .IsUnique(true);
+
             modelBuilder.Entity<Personnel>()
             .HasIndex(a => a.PersonalNumber)
             .IsUnique(true);

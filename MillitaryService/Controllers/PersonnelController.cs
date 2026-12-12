@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using MillitaryService.DTOs;
 using MillitaryService.Services.Implementations;
 using MillitaryService.Services.Interfaces;
+using System.ComponentModel.DataAnnotations;
 
 namespace MillitaryService.Controllers
 {
@@ -20,14 +21,15 @@ namespace MillitaryService.Controllers
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> GetAll([FromQuery] string? search,int page)
+        public async Task<IActionResult> GetAll([FromQuery] string? search, 
+            [FromQuery][Range(1, int.MaxValue)] int page = 1)
         {
                 var personnel = await _personnelService.GetPersonnels(search, page);
                 return StatusCode(200, new { success = true, personnel });
 
         }
 
-        [HttpGet("id:int")]
+        [HttpGet("{id:int}")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> PersonnelProfile(int id)
         {

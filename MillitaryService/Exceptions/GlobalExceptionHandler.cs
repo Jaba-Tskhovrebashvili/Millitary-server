@@ -4,9 +4,12 @@ public class NotFoundException(string message) : Exception(message);
 public class BadRequestException(string message) : Exception(message);
 public class ConflictException(string message) : Exception(message);
 
+public class UnauthorizedException(string message) : Exception(message) { }
+
 
 namespace MillitaryService.Exceptions
 {
+    
     public sealed class GlobalExceptionHandler(
         ILogger<GlobalExceptionHandler> logger,
         IProblemDetailsService problemDetailsService) : IExceptionHandler
@@ -22,6 +25,7 @@ namespace MillitaryService.Exceptions
                 NotFoundException => (StatusCodes.Status404NotFound, "Resource not found"),
                 BadRequestException => (StatusCodes.Status400BadRequest, "Bad request"),
                 ConflictException => (StatusCodes.Status409Conflict, "Conflict"),
+                UnauthorizedException => (StatusCodes.Status401Unauthorized, "Unauthorized"),
                 UnauthorizedAccessException => (StatusCodes.Status403Forbidden, "Forbidden"),
                 _ => (StatusCodes.Status500InternalServerError, "An unexpected error occurred")
             };

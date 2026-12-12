@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using MillitaryService.Models;
 using MillitaryService.Services.Interfaces;
+using System.ComponentModel.DataAnnotations;
 
 namespace MillitaryService.Controllers
 {
@@ -20,7 +21,8 @@ namespace MillitaryService.Controllers
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> GetAll([FromQuery] string? search,int page)
+        public async Task<IActionResult> GetAll([FromQuery] string? search,
+            [FromQuery][Range(1, int.MaxValue)] int page = 1)
         {
           var militaryUnits = await this._militaryUnitsService.GetMilitaryUnits(search,page);
           return StatusCode(200, new { success = true, militaryUnits });

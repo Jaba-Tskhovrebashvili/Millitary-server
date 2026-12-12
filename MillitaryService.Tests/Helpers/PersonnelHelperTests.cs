@@ -23,6 +23,8 @@ namespace MillitaryService.Tests.Helpers
             EnlistmentDate = DateTime.Today.AddYears(-2),
             IsActive = true
         };
+        private const string TooLong = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+
 
         [Fact]
         public async Task Valid_personnel_passes()
@@ -46,16 +48,17 @@ namespace MillitaryService.Tests.Helpers
         }
 
         [Theory]
-        [InlineData("123")]
-        [InlineData("0100101234X")]
-        [InlineData("010010123456")]
+        [InlineData("123")]           // too short
+        [InlineData("0100101234X")]   // 11 chars, but contains a letter
+        [InlineData("010010123456")]  // 12 chars – too long
         public async Task Invalid_personal_number_throws(string number)
         {
             var dto = ValidPersonnel();
             dto.PersonalNumber = number;
-            var ex=await Assert.ThrowsAsync<BadRequestException>(() => _helper.PersonnelValidate(dto));
-            Assert.Equal("პირადი ნომერი უნდა შეადგენდეს 11 სიმბოლოს!", ex.Message);
 
+            var ex = await Assert.ThrowsAsync<BadRequestException>(() => _helper.PersonnelValidate(dto));
+
+            Assert.Equal("პირადი ნომერი უნდა შეადგენდეს 11 სიმბოლოს!", ex.Message);
         }
 
         [Fact]
@@ -63,16 +66,51 @@ namespace MillitaryService.Tests.Helpers
         {
             var dto = ValidPersonnel();
             dto.DateOfBirth = DateTime.Today.AddYears(-18).AddDays(1);
-            await Assert.ThrowsAsync<BadRequestException>(() => _helper.PersonnelValidate(dto));
+
+            var ex = await Assert.ThrowsAsync<BadRequestException>(() => _helper.PersonnelValidate(dto));
+
+            Assert.Equal("პერსონალი უნდა იყოს სრულწლოვანი", ex.Message);
         }
+
 
         [Fact]
         public async Task Exactly_18_today_passes()
         {
             var dto = ValidPersonnel();
             dto.DateOfBirth = DateTime.Today.AddYears(-18);
-            dto.EnlistmentDate = DateTime.Today;
-            await _helper.PersonnelValidate(dto);
+            dto.EnlistmentDate = DateTime.Today;  
+
+            var result = await _helper.PersonnelValidate(dto);
+
+            Assert.Same(dto, result);
+        }
+
+        [Theory]
+        [InlineData("")]
+        [InlineData("j")]
+        [InlineData(TooLong)]
+        public async Task Invalid_name_throws(string name)
+        {
+            var dto = ValidPersonnel();
+            dto.Name = name;
+
+            var ex = await Assert.ThrowsAsync<BadRequestException>(() => _helper.PersonnelValidate(dto));
+
+            Assert.Equal("სახელი უნდა შეიცავდეს 2-დან 50 სიმბოლომდე", ex.Message);
+        }
+
+        [Theory]
+        [InlineData("")]
+        [InlineData("j")]
+        [InlineData(TooLong)]
+        public async Task Invalid_surname_throws(string surname)
+        {
+            var dto = ValidPersonnel();
+            dto.Surname = surname;
+
+            var ex = await Assert.ThrowsAsync<BadRequestException>(() => _helper.PersonnelValidate(dto));
+
+            Assert.Equal("გვარი უნდა შეიცავდეს 2-დან 50 სიმბოლომდე", ex.Message);
         }
 
 

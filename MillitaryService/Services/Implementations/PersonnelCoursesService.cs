@@ -1,4 +1,6 @@
 ﻿using MillitaryService.DTOs;
+using MillitaryService.Helpers.Implementations;
+using MillitaryService.Helpers.Interfaces;
 using MillitaryService.Models;
 using MillitaryService.Repositories.Interfaces;
 using MillitaryService.Services.Interfaces;
@@ -8,13 +10,17 @@ namespace MillitaryService.Services.Implementations
     public class PersonnelCoursesService: IPersonnelCoursesService
     {
         private readonly IUnitOfWork _unitOfWork;
-        public PersonnelCoursesService(IUnitOfWork unitOfWork)
+        private readonly ICourseValidator _courseValidator;
+
+        public PersonnelCoursesService(IUnitOfWork unitOfWork, ICourseValidator courseValidator)
         {
             this._unitOfWork = unitOfWork;
+            this._courseValidator = courseValidator;
         }
 
         public async Task AddAsync(PersonnelCoursesDto newPersonnelCourses)
         {
+            this._courseValidator.ValidatePersonnelCourse(newPersonnelCourses);
             var person = await _unitOfWork.PersonnelRepository.GetByIdAsync((int)newPersonnelCourses.PersonnelId);
             if (person is null || !person.IsActive)
                 throw new NotFoundException("პერსონალი ვერ მოიძებნა");
@@ -42,6 +48,7 @@ namespace MillitaryService.Services.Implementations
 
         public async Task UpdateAsync(PersonnelCoursesDto PersonnelCourses, int id)
         {
+            this._courseValidator.ValidatePersonnelCourse(PersonnelCourses);
             var persCourses = new PersonnelCourses {
              Id = id,
              PersonnelId= PersonnelCourses.PersonnelId,

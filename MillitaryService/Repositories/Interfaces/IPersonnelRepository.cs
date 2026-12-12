@@ -12,6 +12,7 @@ namespace MillitaryService.Repositories.Interfaces
         Task<Personnel?> GetByIdAsync(int id);
         Task AddAsync(Personnel personnel);
         void UpdateAsync(Personnel personnel);
-        Task DeleteAsync(int personId);
+        Task<bool> ExistsByEmailExceptAsync(string email, int personnelId);
+        Task<bool> ExistsByPersNumberExceptAsync(string personalNumber, int personnelId);
     }
 }

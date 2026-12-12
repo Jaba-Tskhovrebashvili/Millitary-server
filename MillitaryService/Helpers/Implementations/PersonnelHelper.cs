@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis.FlowAnalysis;
 using MillitaryService.DTOs;
 using MillitaryService.Helpers.Interfaces;
+using System.Net.Mail;
 using System.Text.RegularExpressions;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -9,12 +10,20 @@ namespace MillitaryService.Helpers.Implementations
     public class PersonnelHelper: IPersonnelHelper
     {
         public PersonnelHelper() { }
+        private const int MaxEmailLength = 254;
+
 
         private static bool IsValidEmail(string email)
         {
-            string pattern = @"^(?!\.)(""([^""\r\\]|\\[""\r\\])*""|" + @"([-a-z0-9!#$%&'*+/=?^_`{|}~]|(?<!\.)\.)*)(?<!\.)" + @"@[a-z0-9][\w\.-]*[a-z0-9]\.[a-z][a-z\.]*[a-z]$";
-            var regex = new Regex(pattern, RegexOptions.IgnoreCase);
-            return regex.IsMatch(email);
+            if (string.IsNullOrWhiteSpace(email) || email.Length > MaxEmailLength)
+             return false;
+           
+            if (!MailAddress.TryCreate(email, out var address) || address.Address != email.Trim())
+             return false;
+            
+            var host = address.Host;
+            var lastDot = host.LastIndexOf('.');
+             return lastDot > 0 && lastDot < host.Length - 1;
         }
 
         public async Task<PersonnelDto> PersonnelValidate(PersonnelDto personnel)

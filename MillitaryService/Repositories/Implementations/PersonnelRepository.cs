@@ -64,10 +64,16 @@ namespace MillitaryService.Repositories.Implementations
              _context.Personnel.Update(personnel);
         }
 
-        public async Task DeleteAsync(int personId)
+       
+
+        public async Task<bool> ExistsByEmailExceptAsync(string email, int personnelId)
         {
-            await _context.Personnel.Where(x => x.Id == personId).ExecuteUpdateAsync(
-                setters=>setters.SetProperty(a=>a.IsActive,false));
+            return await _context.Personnel.AnyAsync(x => x.Email == email && x.Id != personnelId);
+        }
+
+        public async Task<bool> ExistsByPersNumberExceptAsync(string personalNumber, int personnelId)
+        {
+            return await _context.Personnel.AnyAsync(x => x.PersonalNumber == personalNumber && x.Id != personnelId);
         }
     }
 }

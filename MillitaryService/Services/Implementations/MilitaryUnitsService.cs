@@ -16,6 +16,8 @@ namespace MillitaryService.Services.Implementations
         public async Task<GetMilitaryUnitsDto> GetMilitaryUnits(string search,int page)
         {
                  int pageSize = 15;
+            if (page < 1)
+                page = 1;
 
                 var (items, count) = await _unitOfWork.MilitaryUnitsRepository
                     .SearchAsync(search, page, pageSize);

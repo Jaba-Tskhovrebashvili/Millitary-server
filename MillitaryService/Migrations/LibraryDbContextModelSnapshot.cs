@@ -35,7 +35,8 @@ namespace MillitaryService.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(254)
+                        .HasColumnType("varchar(254)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -51,6 +52,9 @@ namespace MillitaryService.Migrations
                         .HasColumnType("varchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.ToTable("Admin");
                 });
@@ -183,7 +187,8 @@ namespace MillitaryService.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasMaxLength(254)
+                        .HasColumnType("varchar(254)");
 
                     b.Property<DateTime>("EnlistmentDate")
                         .HasColumnType("datetime(6)");
@@ -215,6 +220,9 @@ namespace MillitaryService.Migrations
                         .HasColumnType("varchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.HasIndex("PersonalNumber")
                         .IsUnique();

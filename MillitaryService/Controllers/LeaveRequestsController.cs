@@ -16,7 +16,7 @@ namespace MillitaryService.Controllers
             this._leaveRequestsService=leaveRequestsService;
         }
 
-        [HttpGet("id:int")]
+        [HttpGet("{id:int}")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Get(int id)
         {

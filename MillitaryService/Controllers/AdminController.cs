@@ -21,7 +21,7 @@ namespace MillitaryService.Controllers
         }
     
 
-        [HttpGet("my-profile/{adminId}")]
+        [HttpGet("my-profile/{adminId:int}")]
         [Authorize]
         async public Task<IActionResult> GetProfile(int adminId)
         {
@@ -31,6 +31,7 @@ namespace MillitaryService.Controllers
         }
 
         [HttpPost("verify-email")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> VerifyEmail([FromBody] AdminDto admin)
         {
  
@@ -40,6 +41,7 @@ namespace MillitaryService.Controllers
         }
 
         [HttpPost("sign-up")]
+        [Authorize(Roles = "Admin")]
         async public Task<IActionResult> SignUp([FromBody]PasswordDto password, [FromQuery] string token)
         {
                 await this._adminService.AdminRegister(password, token);

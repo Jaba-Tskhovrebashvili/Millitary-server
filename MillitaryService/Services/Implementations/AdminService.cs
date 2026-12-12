@@ -107,19 +107,14 @@ namespace MillitaryService.Services.Implementations
         {
 
                 var findAdmin = await this._unitOfWork.AdminRepository.GetByEmailAsync(adminSignin.Email);
-             
-
-                if (findAdmin == null)
-                {
-                    throw new BadRequestException("მოცემული მეილი რეგისტრირებული არ არის");
-                }
-
                 var verified = BCrypt.Net.BCrypt.Verify(adminSignin.Password, findAdmin.Password);
-                if (!verified)
-                {
-                    throw new BadRequestException("პაროლი არასწორია");
-                }
-                var token = await this._authHelper.GenerateAdminToken((int)findAdmin.Id);
+
+
+            if (findAdmin == null || !verified)
+            {
+                throw new UnauthorizedException("მეილი ან პაროლი არასწორია");
+            }
+            var token = await this._authHelper.GenerateAdminToken((int)findAdmin.Id);
                 var admin = new Admin
                 {
                     Id = findAdmin.Id,
